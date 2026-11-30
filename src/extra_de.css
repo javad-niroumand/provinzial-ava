@@ -63,3 +63,13 @@
 .ck-ph{height:78px;}
 .ck-ph{height:64px;}
 .ck-list{gap:3px;margin-top:7px;}
+/* confirmation mail (Homeshield) */
+#confBanner{position:absolute;top:46px;left:10px;right:10px;z-index:700;display:flex;gap:11px;padding:11px 13px;border-radius:22px;
+  background:rgba(246,246,248,.94);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:0 10px 32px rgba(0,0,0,.28);font-family:var(--i-font);transform:translateY(-150px);opacity:0;pointer-events:none;
+  transition:transform .55s cubic-bezier(.34,1.4,.64,1),opacity .4s ease;}
+#confBanner.show{transform:translateY(0);opacity:1;}
+.mc-list{margin:2px 0 8px;border-top:1px solid rgba(0,0,0,.06);}
+.mc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.06);font:400 13px var(--i-font);color:var(--i-ink2);}
+.mc-row b{font-weight:600;color:var(--i-ink);}
+.mc-row s{font-weight:400;color:var(--i-ink3);margin-left:4px;}

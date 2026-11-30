@@ -24,9 +24,17 @@ var scenes = [
     id: 3, label: "Szene 2b · Hausrat", action: 'contents', context: 'insurance',
     animatedSequence: buildSeq([
       { text: 'Hausrat Homeshield: Wohnfläche 94 m² → 186 m²', a2a: true, p: 'homeshield', src: 'Agent-to-Agent' },
-      { text: 'Hausrat Homeshield: Versicherungssumme 60.000 € → 120.000 €', a2a: true, p: 'homeshield', src: 'Agent-to-Agent · ca. 8 € mehr im Monat' },
-      { text: 'Bestätigung im Postfach', src: 'E-Mail' }
+      { text: 'Hausrat Homeshield: Versicherungssumme 60.000 € → 120.000 €', a2a: true, p: 'homeshield', src: 'Agent-to-Agent · ca. 8 € mehr im Monat' }
     ])
+  },
+  {
+    id: 31, label: "Szene 2b · Bestätigung per Mail", action: 'mail confirmation', context: 'insurance',
+    noPartnerAtAll: true,
+    animatedSequence: buildSeq([
+      { text: 'Bestätigung von Homeshield im Postfach', src: 'E-Mail', workOverlay: 'mailc:notify', work: 2300, overlay: 'mailc:open', hold: TIMING.stay }
+    ], { pre: [
+      { text: 'Hausrat Homeshield: Versicherungssumme 60.000 € → 120.000 €', src: 'Agent-to-Agent', a2a: true }
+    ] })
   },
   {
     id: 4, label: "Szene 2c · Gebäudeversicherung", action: 'offers', context: 'insurance',

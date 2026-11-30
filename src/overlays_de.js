@@ -105,3 +105,43 @@ function showAdvisor() {
     '<div class="adv-note"><i class="ti ti-folder-check"></i><span>Die Akte zum Parkrempler liegt ihm vor. Wenn es doch Probleme gibt, übernimmt er persönlich.</span></div>' +
     '</div></div>';
 }
+
+/* contents cover raised: confirmation mail from Homeshield */
+var confBannerTimer = null;
+function showConfBanner() {
+  var co = document.getElementById('co'); if (!co) return;
+  var b = document.getElementById('confBanner');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'confBanner';
+    b.innerHTML = '<div class="mb-ico"><i class="ti ti-mail"></i></div>' +
+      '<div class="mb-body"><div class="mb-top"><b>Homeshield</b><span>jetzt</span></div>' +
+      '<div class="mb-sub">Bestätigung Ihrer Vertragsänderung</div>' +
+      '<div class="mb-txt">Hausrat: neue Versicherungssumme 120.000 €</div></div>';
+    co.appendChild(b);
+  }
+  void b.offsetWidth;
+  b.classList.add('show');
+  playMailTone();
+  clearTimeout(confBannerTimer);
+  confBannerTimer = setTimeout(hideConfBanner, 3800);
+}
+function hideConfBanner() {
+  clearTimeout(confBannerTimer);
+  var b = document.getElementById('confBanner'); if (b) b.classList.remove('show');
+}
+function showMailConf(state) {
+  if (state === 'notify') { showConfBanner(); return; }
+  hideConfBanner();
+  function row(k, v) { return '<div class="mc-row"><span>' + k + '</span><b>' + v + '</b></div>'; }
+  sheet('Mail',
+    '<div class="mail-card">' +
+    '<div class="mail-head"><div class="mail-ico"><i class="ti ti-mail"></i></div>' +
+    '<div><div class="mail-from">Homeshield</div><div class="mail-subj">Bestätigung Ihrer Vertragsänderung</div></div></div>' +
+    '<div class="mc-list">' +
+      row('Versicherungssumme', '120.000 € <s>60.000 €</s>') +
+      row('Wohnfläche', '186 m²') +
+      row('Beitrag', '+ ca. 8 € / Monat') +
+    '</div>' +
+    '<div class="mail-check ok"><i class="ti ti-shield-check"></i><span>Änderung bestätigt, gilt ab sofort</span></div>' +
+    '</div>');
+}

@@ -912,6 +912,16 @@ body{background:#000;display:flex;justify-content:center;align-items:flex-start;
 .ck-ph{height:78px;}
 .ck-ph{height:64px;}
 .ck-list{gap:3px;margin-top:7px;}
+/* confirmation mail (Homeshield) */
+#confBanner{position:absolute;top:46px;left:10px;right:10px;z-index:700;display:flex;gap:11px;padding:11px 13px;border-radius:22px;
+  background:rgba(246,246,248,.94);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:0 10px 32px rgba(0,0,0,.28);font-family:var(--i-font);transform:translateY(-150px);opacity:0;pointer-events:none;
+  transition:transform .55s cubic-bezier(.34,1.4,.64,1),opacity .4s ease;}
+#confBanner.show{transform:translateY(0);opacity:1;}
+.mc-list{margin:2px 0 8px;border-top:1px solid rgba(0,0,0,.06);}
+.mc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.06);font:400 13px var(--i-font);color:var(--i-ink2);}
+.mc-row b{font-weight:600;color:var(--i-ink);}
+.mc-row s{font-weight:400;color:var(--i-ink3);margin-left:4px;}
 
 </style>
 </head>
@@ -1197,9 +1207,17 @@ var scenes = [
     id: 3, label: "Szene 2b · Hausrat", action: 'contents', context: 'insurance',
     animatedSequence: buildSeq([
       { text: 'Hausrat Homeshield: Wohnfläche 94 m² → 186 m²', a2a: true, p: 'homeshield', src: 'Agent-to-Agent' },
-      { text: 'Hausrat Homeshield: Versicherungssumme 60.000 € → 120.000 €', a2a: true, p: 'homeshield', src: 'Agent-to-Agent · ca. 8 € mehr im Monat' },
-      { text: 'Bestätigung im Postfach', src: 'E-Mail' }
+      { text: 'Hausrat Homeshield: Versicherungssumme 60.000 € → 120.000 €', a2a: true, p: 'homeshield', src: 'Agent-to-Agent · ca. 8 € mehr im Monat' }
     ])
+  },
+  {
+    id: 31, label: "Szene 2b · Bestätigung per Mail", action: 'mail confirmation', context: 'insurance',
+    noPartnerAtAll: true,
+    animatedSequence: buildSeq([
+      { text: 'Bestätigung von Homeshield im Postfach', src: 'E-Mail', workOverlay: 'mailc:notify', work: 2300, overlay: 'mailc:open', hold: TIMING.stay }
+    ], { pre: [
+      { text: 'Hausrat Homeshield: Versicherungssumme 60.000 € → 120.000 €', src: 'Agent-to-Agent', a2a: true }
+    ] })
   },
   {
     id: 4, label: "Szene 2c · Gebäudeversicherung", action: 'offers', context: 'insurance',
@@ -1665,6 +1683,7 @@ function showOverlay(spec) {
   var parts = spec.split(':'), name = parts[0], state = parts[1];
   if (!(name === 'email' && state === 'notify')) hideMailBanner();
   if (!(name === 'wa' && state === 'banner')) hideWaBanner();
+  if (!(name === 'mailc' && state === 'notify')) hideConfBanner();
   if (name === 'hotline') showHotline(state);
   else if (name === 'email') showEmail(state);
   else if (name === 'photos') showPhotos(state);
@@ -1674,6 +1693,7 @@ function showOverlay(spec) {
   else if (name === 'calc') showCalc(state);
   else if (name === 'done') showDone(state);
   else if (name === 'advisor') showAdvisor(state);
+  else if (name === 'mailc') showMailConf(state);
 }
 
 var hlT0 = 0, hlInt = null, HL_TOTAL = 360, hlRung = false;
@@ -2719,6 +2739,46 @@ function showAdvisor() {
       '<span class="v-tag g">weiß Bescheid</span></div>' +
     '<div class="adv-note"><i class="ti ti-folder-check"></i><span>Die Akte zum Parkrempler liegt ihm vor. Wenn es doch Probleme gibt, übernimmt er persönlich.</span></div>' +
     '</div></div>';
+}
+
+/* contents cover raised: confirmation mail from Homeshield */
+var confBannerTimer = null;
+function showConfBanner() {
+  var co = document.getElementById('co'); if (!co) return;
+  var b = document.getElementById('confBanner');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'confBanner';
+    b.innerHTML = '<div class="mb-ico"><i class="ti ti-mail"></i></div>' +
+      '<div class="mb-body"><div class="mb-top"><b>Homeshield</b><span>jetzt</span></div>' +
+      '<div class="mb-sub">Bestätigung Ihrer Vertragsänderung</div>' +
+      '<div class="mb-txt">Hausrat: neue Versicherungssumme 120.000 €</div></div>';
+    co.appendChild(b);
+  }
+  void b.offsetWidth;
+  b.classList.add('show');
+  playMailTone();
+  clearTimeout(confBannerTimer);
+  confBannerTimer = setTimeout(hideConfBanner, 3800);
+}
+function hideConfBanner() {
+  clearTimeout(confBannerTimer);
+  var b = document.getElementById('confBanner'); if (b) b.classList.remove('show');
+}
+function showMailConf(state) {
+  if (state === 'notify') { showConfBanner(); return; }
+  hideConfBanner();
+  function row(k, v) { return '<div class="mc-row"><span>' + k + '</span><b>' + v + '</b></div>'; }
+  sheet('Mail',
+    '<div class="mail-card">' +
+    '<div class="mail-head"><div class="mail-ico"><i class="ti ti-mail"></i></div>' +
+    '<div><div class="mail-from">Homeshield</div><div class="mail-subj">Bestätigung Ihrer Vertragsänderung</div></div></div>' +
+    '<div class="mc-list">' +
+      row('Versicherungssumme', '120.000 € <s>60.000 €</s>') +
+      row('Wohnfläche', '186 m²') +
+      row('Beitrag', '+ ca. 8 € / Monat') +
+    '</div>' +
+    '<div class="mail-check ok"><i class="ti ti-shield-check"></i><span>Änderung bestätigt, gilt ab sofort</span></div>' +
+    '</div>');
 }
 
 </script>
