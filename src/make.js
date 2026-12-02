@@ -49,7 +49,7 @@ between('var ACT_HEAD = {', 'function setActHead(', `var ACT_HEAD = {
 
 /* 4. overlays */
 sub("  else if (name === 'portal') showPortal(state);",
-    "  else if (name === 'portal') showPortal(state);\n  else if (name === 'wa') showWhatsApp(state);\n  else if (name === 'check') showCheck(state);\n  else if (name === 'calc') showCalc(state);\n  else if (name === 'done') showDone(state);\n  else if (name === 'advisor') showAdvisor(state);\n  else if (name === 'mailc') showMailConf(state);", 'dispatch');
+    "  else if (name === 'portal') showPortal(state);\n  else if (name === 'wa') showWhatsApp(state);\n  else if (name === 'check') showCheck(state);\n  else if (name === 'calc') showCalc(state);\n  else if (name === 'done') showDone(state);\n  else if (name === 'advisor') showAdvisor(state);\n  else if (name === 'mailc') showMailConf(state);\n  else if (name === 'claim') showClaim(state);\n  else if (name === 'kp') showKPortal(state);\n  else if (name === 'cal') showCal(state);", 'dispatch');
 sub("  if (!(name === 'email' && state === 'notify')) hideMailBanner();",
     "  if (!(name === 'email' && state === 'notify')) hideMailBanner();\n  if (!(name === 'wa' && state === 'banner')) hideWaBanner();\n  if (!(name === 'mailc' && state === 'notify')) hideConfBanner();", 'banner hide');
 replaceFn('showCarousel', `function showCarousel(focus) {

@@ -899,13 +899,17 @@ body{background:#000;display:flex;justify-content:center;align-items:flex-start;
 .cl-btn{flex:1;text-align:center;padding:7px 0;border-radius:10px;background:var(--i-blue);color:#fff;font:600 13px var(--i-font);}
 .cl-btn.sec{background:rgba(0,0,0,.06);color:var(--i-ink);}
 
-.adv-head{display:flex;align-items:center;gap:12px;}
-.adv-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;}
+/* advisor (mock 16) */
+#co .carousel-box.adv-box{padding:12px 12px 12px;}
+.adv-head{display:flex;align-items:center;gap:12px;padding:2px 2px 0;}
+.adv-head img{width:70px;height:70px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.1);}
 .adv-head b{display:block;font:700 17px var(--i-font);color:var(--i-ink);}
-.adv-head small{display:block;font:400 12.5px var(--i-font);color:var(--i-ink2);}
-.adv-head .v-tag{margin-left:auto;}
-.adv-note{display:flex;gap:8px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.04);font:400 13px/1.35 var(--i-font);color:var(--i-ink);}
-.adv-note i{font-size:18px;color:var(--i-green);flex:none;}
+.adv-head small{display:block;font:400 12.5px var(--i-font);color:var(--i-ink2);margin-top:1px;}
+.adv-chip{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 9px;border-radius:999px;background:var(--pv-tint);color:var(--pv);font:600 11.5px var(--i-font);}
+.adv-chip i{font-size:13px;}
+.adv-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.adv-act{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border-radius:14px;background:#fff;color:var(--pv);font:600 12px var(--i-font);}
+.adv-act i{font-size:19px;}
 /* the chat gets the whole space under the orb, like the summary */
 #co-scene:has(.wa-box) .action-feed{display:none;}
 .wa-chat{height:318px;}
@@ -922,6 +926,102 @@ body{background:#000;display:flex;justify-content:center;align-items:flex-start;
 .mc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.06);font:400 13px var(--i-font);color:var(--i-ink2);}
 .mc-row b{font-weight:600;color:var(--i-ink);}
 .mc-row s{font-weight:400;color:var(--i-ink3);margin-left:4px;}
+
+/* ═══ Provinzial event script: WhatsApp header, Parkrempler stepper, portal, calendar ═══ */
+#co{--pv:#4a2bd0;--pv-tint:#ece8fb;--pv-warn:#b45f06;}
+
+/* WhatsApp header and AVA's reply (mocks 02, 03) */
+.wa-head{gap:9px;background:#fff;}
+.wa-back{font-size:20px;color:#007aff;}
+.wa-av{background:linear-gradient(135deg,#f78ca0,#e05c7b);}
+.wa-acts{margin-left:auto;display:flex;gap:14px;color:#007aff;font-size:19px;}
+.wa-b.wa-ava{min-width:58%;padding:7px 11px 17px;}
+.wa-ava .wa-via{display:inline-flex;align-self:flex-start;gap:4px;margin-bottom:5px;padding:2px 8px;border-radius:999px;background:rgba(74,43,208,.1);color:var(--pv);font:600 10.5px var(--i-font);}
+.wa-ins{display:block;font:700 16px var(--i-font);color:#111;}
+.wa-nr{display:block;font:400 12.5px var(--i-font);color:#333;}
+
+/* these cards take the whole space under the orb */
+#co-scene:has(.claim-box) .action-feed,#co-scene:has(.kp-box) .action-feed,
+#co-scene:has(.cal-box) .action-feed,#co-scene:has(.adv-box) .action-feed{display:none;}
+
+/* Parkrempler card (mocks 04–14) */
+#co .carousel-box.claim-box{padding:14px 12px 12px;}
+.cl-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px;}
+.cl-case{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--i-font);color:#c2620a;}
+.cl-case i{font-size:17px;}
+.cl-count{font:500 12px var(--i-font);color:var(--i-ink2);}
+.cl-bars{display:flex;gap:5px;margin:9px 4px 0;}
+.cl-bars i{flex:1;height:4px;border-radius:2px;background:rgba(60,60,67,.14);transition:background .4s;}
+.cl-bars i.done{background:var(--i-green);}
+.cl-bars i.cur{background:var(--pv);}
+.cl-a2a{display:flex;align-items:center;gap:8px;margin:14px 4px 0;}
+.cl-side{display:flex;flex-direction:column;align-items:center;gap:5px;width:68px;flex:none;}
+.cl-side small{font:400 11px var(--i-font);color:var(--i-ink2);white-space:nowrap;}
+.cl-ava{width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0 6%,transparent 22%),radial-gradient(circle at 70% 75%,#6ad8ff,transparent 55%),linear-gradient(140deg,#ff7ad1,#8b5cf6 55%,#38bdf8);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);}
+.cl-logo{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 19px/1 var(--i-font);letter-spacing:-.04em;}
+.cl-logo.wave{background:var(--pv);}
+.cl-logo.check{background:#1c1c1e;font-size:18px;}
+.cl-logo.sq{border-radius:9px;}
+.cl-wire{flex:1;position:relative;height:3px;border-radius:2px;background:rgba(60,60,67,.12);overflow:hidden;margin-bottom:18px;}
+.cl-wire i{position:absolute;top:0;bottom:0;width:45%;border-radius:2px;background:linear-gradient(90deg,transparent,#7c6cf0,#38bdf8,transparent);animation:clWire 1.6s ease-in-out infinite alternate;}
+@keyframes clWire{from{left:-10%;}to{left:65%;}}
+.cl-panel{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:12px;padding:18px 14px 20px;border-radius:20px;background:#fff;animation:clIn .35s ease;}
+@keyframes clIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.cl-tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--pv-tint);color:var(--pv);font-size:23px;margin-bottom:12px;}
+.cl-tile.warn{background:#ffecd2;color:#e8870b;}
+.cl-tile.ok{background:var(--i-green);color:#fff;}
+.cl-title{font:700 20px/1.2 var(--i-font);color:var(--i-ink);letter-spacing:-.01em;}
+.cl-big{font:800 42px/1.1 var(--i-font);color:var(--i-ink);letter-spacing:-.03em;margin-top:4px;}
+.cl-sub{font:400 13px var(--i-font);color:var(--i-ink2);margin-top:4px;}
+.cl-sub.warn{color:var(--pv-warn);font-weight:600;}
+.cl-limit{align-self:stretch;height:6px;border-radius:3px;background:rgba(60,60,67,.12);margin-top:12px;overflow:hidden;}
+.cl-limit i{display:block;height:100%;border-radius:3px;background:var(--i-green);transform-origin:left;animation:clFill 1s ease-out;}
+@keyframes clFill{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.cl-limit-l{align-self:flex-end;font:400 11px var(--i-font);color:var(--i-ink2);margin-top:5px;}
+.cl-phs{display:flex;gap:8px;margin-bottom:12px;align-self:stretch;}
+.cl-ph{position:relative;flex:1;height:84px;border-radius:12px;overflow:hidden;}
+.cl-ph img{width:100%;height:100%;object-fit:cover;display:block;}
+.cl-up{position:absolute;left:8px;right:8px;bottom:7px;height:4px;border-radius:2px;background:rgba(255,255,255,.8);overflow:hidden;}
+.cl-up i{display:block;height:100%;width:100%;background:var(--pv);animation:clUp 2.2s ease-out both;}
+@keyframes clUp{from{width:0;}to{width:100%;}}
+.cl-beam{position:absolute;left:0;right:0;height:2px;background:#5ad1ff;box-shadow:0 0 8px #5ad1ff;top:0;animation:clBeam 1.1s ease-in-out 2 alternate both;}
+@keyframes clBeam{from{top:0;}to{top:calc(100% - 2px);}}
+.cl-ok{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:var(--i-green);color:#fff;display:grid;place-items:center;font-size:14px;border:2px solid #fff;opacity:0;animation:clPop .3s ease 2.2s forwards;}
+@keyframes clPop{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:none;}}
+.cl-phs.scan ~ .cl-sub{opacity:0;animation:clPop .3s ease 2.2s forwards;}
+
+/* customer portal (mock 15) */
+#co .carousel-box.kp-box{padding:10px 12px 6px;}
+.kp-url{display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 10px;border-radius:10px;background:rgba(118,118,128,.12);font:400 11.5px var(--i-font);color:var(--i-ink2);}
+.kp-url i{font-size:13px;color:var(--i-green);}
+.kp-head{display:flex;align-items:center;gap:10px;padding:10px 4px 9px;border-bottom:2px solid var(--pv);}
+.kp-head b{display:block;font:700 16px var(--i-font);color:var(--pv);}
+.kp-head small{display:block;font:400 12px var(--i-font);color:var(--i-ink2);}
+.kp-row{display:flex;align-items:center;gap:11px;padding:10px 4px;border-top:.5px solid var(--i-line);}
+.kp-head + .kp-row{border-top:0;}
+.kp-row > i{font-size:20px;color:var(--pv);flex:none;}
+.kp-row b{display:block;font:600 14px var(--i-font);color:var(--i-ink);}
+.kp-row small{display:block;font:400 12px var(--i-font);color:var(--i-ink2);}
+.kp-tag{margin-left:auto;padding:3px 9px;border-radius:999px;background:rgba(52,199,89,.15);color:#1f7a3a;font:600 11.5px var(--i-font);flex:none;}
+
+/* family calendar (mocks 17, 18) */
+#co .carousel-box.cal-box{padding:12px 12px 12px;}
+.cal-head{display:flex;align-items:center;gap:10px;padding:0 4px 10px;border-bottom:.5px solid var(--i-line);}
+.cal-head > i{font-size:22px;color:var(--pv);}
+.cal-head b{display:block;font:700 15px var(--i-font);color:var(--pv);}
+.cal-head small{display:block;font:400 12px var(--i-font);color:var(--i-ink2);}
+.cal-ev{display:flex;align-items:center;gap:14px;padding:12px 4px;}
+.cal-date{width:58px;height:66px;border-radius:12px;background:var(--pv-tint);color:var(--pv);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;}
+.cal-date small{font:600 10.5px var(--i-font);letter-spacing:.04em;}
+.cal-date b{font:700 26px/1.05 var(--i-font);}
+.cal-ev > div:last-child b{display:block;font:700 16px var(--i-font);color:var(--i-ink);}
+.cal-ev > div:last-child small{display:block;font:400 12.5px var(--i-font);color:var(--i-ink2);margin-top:2px;}
+.cal-time{display:flex!important;align-items:center;gap:4px;}
+.cal-note{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:#ffecd2;color:var(--pv-warn);font:600 13px var(--i-font);animation:clIn .35s ease;}
+.cal-note.ok{background:rgba(52,199,89,.16);color:#1f7a3a;}
+.cal-note i{font-size:17px;}
 
 </style>
 </head>
@@ -1125,8 +1225,17 @@ var TIMING = {
   failHold: 1600,
   stay: 600000,       // last frame of a scene stays until the next signal
   summaryHold: 9000,
-  afterSummary: 60000    // safety: back to the home screen if the call end is never signalled
+  afterSummary: 60000,   // safety: back to the home screen if the call end is never signalled
+  claim: 2700            // one screen of the Parkrempler card, while AVA speaks
 };
+
+/* frames for the one-card scenes (Parkrempler, portal, calendar):
+   [[overlay, ms], …]; the last screen stays until the next signal */
+function cardSeq(list) {
+  return list.map(function (f, i) {
+    return { steps: [], noPartner: true, overlay: f[0], duration: i === list.length - 1 ? TIMING.stay : (f[1] || TIMING.claim) };
+  });
+}
 var STEP_WINDOW = 9;   // how many rows stay visible in the data room
 
 var PARTNERS = {
@@ -1243,76 +1352,61 @@ var scenes = [
     animatedSequence: buildSeq([
       { text: 'Gebäudeversicherung Sterling: beauftragt', src: 'Agent-to-Agent · Sterling', work: 700, hold: 500 },
       { text: 'Neue Nachricht von Kristin', src: 'WhatsApp', workOverlay: 'wa:banner', work: 2600, overlay: 'wa:m1', hold: 2000 },
-      { text: 'Kristin: Parkrempler beim Ausparken', src: 'WhatsApp', workOverlay: 'wa:m2', work: 2200, overlay: 'wa:m3', hold: 1800 },
-      { text: '2 Fotos: Parkplatz und Delle', src: 'WhatsApp', work: 600, overlay: 'wa:photos', hold: TIMING.stay }
+      { text: 'Kristin: Parkrempler beim Ausparken', src: 'WhatsApp', workOverlay: 'wa:m2', work: 2200, overlay: 'wa:photos', hold: 1800 },
+      { text: 'Kristin fragt nach Versicherung und Nummer', src: 'WhatsApp', work: 600, overlay: 'wa:m3', hold: TIMING.stay }
     ])
   },
   {
     id: 7, label: "Szene 3b · Kfz-Daten an Kristin", action: 'kfzdaten', context: 'claim',
     noPartnerAtAll: true,
     animatedSequence: buildSeq([
-      { text: 'Kfz-Versicherung: Wave Insurance, Vers.-Nr. WI 4471 2190', src: 'Vertragsordner' },
-      { text: 'Daten an Kristin gesendet', src: 'WhatsApp · über AVA', work: 900, overlay: 'wa:reply', hold: TIMING.stay }
+      { text: 'Kfz-Versicherung: Wave Insurance, Vers.-Nr. KH-2207-4471', src: 'Vertragsordner' },
+      { text: 'Daten an Kristin gesendet', src: 'WhatsApp · gesendet von AVA', work: 900, overlay: 'wa:reply', hold: TIMING.stay }
     ], { pre: [
       { text: 'Neue Nachricht von Kristin', src: 'WhatsApp' },
       { text: 'Kristin: Parkrempler beim Ausparken', src: 'WhatsApp' },
-      { text: '2 Fotos: Parkplatz und Delle', src: 'WhatsApp' }
+      { text: 'Kristin fragt nach Versicherung und Nummer', src: 'WhatsApp' }
     ] })
   },
+
+  /* ab hier Agent to Agent: eine Karte „Parkrempler“ mit acht Schritten */
   {
-    id: 8, label: "Szene 3c · Schadenmeldung", action: 'schadenmeldung', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Schadenmeldung an Wave Insurance: Parkrempler, Fremdschaden', a2a: true, p: 'wave', src: 'Agent-to-Agent' },
-      { text: 'Deckung geprüft: Kfz-Haftpflicht übernimmt den Fremdschaden', a2a: true, p: 'wave', src: 'Agent-to-Agent', hold: TIMING.stay }
-    ], { pre: [
-      { text: 'Daten an Kristin gesendet', src: 'WhatsApp · über AVA' }
-    ] })
+    id: 8, label: "Szene 3c · Meldung, Deckung, Haftung", action: 'schadenmeldung', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:meldung'], ['claim:deckung'], ['claim:haftung']])
   },
   {
-    id: 9, label: "Szene 3d · Fotos", action: 'fotos', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Fotos übermittelt: Parkplatz und Delle', a2a: true, p: 'wave', src: 'Agent-to-Agent', overlay: 'check:send', hold: 1200 },
-      { text: 'Plausibilitätsprüfung: Ort, Zeit, Bildmerkmale', a2a: true, p: 'wave', src: 'Wave Insurance · Betrugserkennung', overlay: 'check:scan', hold: 1600 },
-      { text: 'Keine Hinweise auf Manipulation', a2a: true, p: 'wave', src: 'Wave Insurance', overlay: 'check:ok', hold: TIMING.stay }
-    ], { window: 2, pre: [
-      { text: 'Schadenmeldung an Wave Insurance: Parkrempler, Fremdschaden', src: 'Agent-to-Agent', a2a: true },
-      { text: 'Deckung geprüft: Kfz-Haftpflicht übernimmt den Fremdschaden', src: 'Agent-to-Agent', a2a: true }
-    ] })
+    id: 9, label: "Szene 3d · Fotos und Betrugsprüfung", action: 'fotos', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:fotos', 3000], ['claim:pruefung']])
   },
   {
-    id: 10, label: "Szene 3e · Kalkulation", action: 'kalkulation', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Kalkulation: rund 650 €, unter der Bagatellgrenze', a2a: true, p: 'wave', src: 'Wave Insurance · kein Gutachter nötig', overlay: 'calc:estimate', hold: 1400 },
-      { text: 'Zweitprüfung durch zweiten Agenten: bestätigt', a2a: true, p: 'check', src: 'Agent-to-Agent', overlay: 'calc:second', hold: 1400 },
-      { text: 'Zustimmung zur Schadenmeldung', src: 'Eugen', wait: true, status: 'wartet auf dich', overlay: 'calc:approve', hold: TIMING.stay }
-    ], { window: 2, pre: [
-      { text: 'Fotos übermittelt: Parkplatz und Delle', src: 'Agent-to-Agent', a2a: true },
-      { text: 'Keine Hinweise auf Manipulation', src: 'Wave Insurance', a2a: true }
-    ] })
+    id: 10, label: "Szene 3e · Kalkulation und Zustimmung", action: 'kalkulation', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:kalk', 4200], ['claim:kontroll', 5200], ['claim:zustimmung']])
   },
   {
-    id: 11, label: "Szene 3f · Freigabe", action: 'freigabe', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Zustimmung erteilt', src: 'Eugen', work: 500, hold: 400 },
-      { text: 'Wave Insurance: Schaden freigegeben', a2a: true, p: 'wave', src: 'Agent-to-Agent', overlay: 'done:case', hold: 1200 },
-      { text: 'Link an den Halter: Werkstatt oder Auszahlung', src: 'Wave Insurance', hold: 900 },
-      { text: 'Akte zum Vorfall im Kundenportal', src: 'Kundenportal', hold: TIMING.stay }
-    ], { pre: [
-      { text: 'Kalkulation: rund 650 €, unter der Bagatellgrenze', src: 'Wave Insurance', a2a: true },
-      { text: 'Zweitprüfung durch zweiten Agenten: bestätigt', src: 'Agent-to-Agent', a2a: true }
-    ] })
+    id: 11, label: "Szene 3f · Freigabe und Kundenportal", action: 'freigabe', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:zugestimmt', 1800], ['claim:freigabe', 3600], ['claim:link', 3600], ['kp:portal']])
+  },
+  {
+    id: 13, label: "Szene 3g · Werkstatttermin (Vorschlag)", action: 'termin', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['cal:proposal']])
+  },
+  {
+    id: 14, label: "Szene 3h · Werkstatttermin (eingetragen)", action: 'termin confirmed', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['cal:ok']])
   },
 
   /* ── Szene 4 · Schluss ──────────────────── */
   {
     id: 12, label: "Szene 4 · Berater", action: 'berater', context: 'advisor',
     noPartnerAtAll: true, isLast: true,
-    animatedSequence: buildSeq([
-      { text: 'Berater vor Ort informiert: Herr Witzorek', src: 'Wave Insurance', overlay: 'advisor:card', hold: 800 }
-    ], { pre: [
-      { text: 'Wave Insurance: Schaden freigegeben', src: 'Agent-to-Agent', a2a: true },
-      { text: 'Akte zum Vorfall im Kundenportal', src: 'Kundenportal' }
-    ] })
+    /* short frame: the card stays, and the call ends TIMING.afterSummary later if no hang-up comes */
+    animatedSequence: [{ steps: [], noPartner: true, overlay: 'advisor:card', duration: 800 }]
   }
 ];
 
@@ -1694,6 +1788,9 @@ function showOverlay(spec) {
   else if (name === 'done') showDone(state);
   else if (name === 'advisor') showAdvisor(state);
   else if (name === 'mailc') showMailConf(state);
+  else if (name === 'claim') showClaim(state);
+  else if (name === 'kp') showKPortal(state);
+  else if (name === 'cal') showCal(state);
 }
 
 var hlT0 = 0, hlInt = null, HL_TOTAL = 360, hlRung = false;
@@ -2659,28 +2756,32 @@ function hideWaBanner() {
   var b = document.getElementById('waBanner'); if (b) b.classList.remove('show');
 }
 
-/* the chat with Kristin */
+/* the chat with Kristin (order as in the script: two messages, the photos, then the question) */
 var WA_MSG = [
   'Mir ist beim Ausparken einer reingefahren.',
-  'Okay. Ich ihm. Nur eine kleine Delle.',
+  'Okay. Ich ihm.',
   'Die fragen mich jetzt nach unserer Versicherung und der Nummer. Im Fahrzeugschein steht nichts. Weißt du die?'
 ];
+var WA_POLICY = 'KH-2207-4471';
 function showWhatsApp(state) {
   if (state === 'banner') { showWaBanner(); return; }
   hideWaBanner();
-  var n = { m1: 1, m2: 2, m3: 3, photos: 3, reply: 3 }[state] || 1;
-  var items = [];
-  for (var i = 0; i < n; i++) items.push('<div class="wa-b in' + (i === n - 1 && state === 'm' + n ? ' pop' : '') + '">' + WA_MSG[i] + '<em>14:0' + (2 + i) + '</em></div>');
-  if (state === 'photos' || state === 'reply') {
-    items.push('<div class="wa-b in wa-ph' + (state === 'photos' ? ' pop' : '') + '"><img src="img/parkplatz.jpg" alt=""><img src="img/delle.jpg" alt=""><em>14:05</em></div>');
-  }
-  if (state === 'reply') {
-    items.push('<div class="wa-b out pop"><span class="wa-via"><i class="ti ti-sparkles"></i> über AVA</span>' +
-      'Wir sind bei <b>Wave Insurance</b>, Versicherungsnummer <b>WI 4471 2190</b>. Den Schaden melde ich gleich direkt. 👍<em>14:06 ✓✓</em></div>');
-  }
+  var ITEMS = [
+    { key: 'm1', html: '<div class="wa-b in">' + WA_MSG[0] + '<em>17:42</em></div>' },
+    { key: 'm2', html: '<div class="wa-b in">' + WA_MSG[1] + '<em>17:42</em></div>' },
+    { key: 'photos', html: '<div class="wa-b in wa-ph"><img src="img/parkplatz.jpg" alt=""><img src="img/delle.jpg" alt=""><em>17:43</em></div>' },
+    { key: 'm3', html: '<div class="wa-b in">' + WA_MSG[2] + '<em>17:43</em></div>' },
+    { key: 'reply', html: '<div class="wa-b out wa-ava"><span class="wa-via"><i class="ti ti-sparkles"></i>gesendet von AVA</span>' +
+      '<b class="wa-ins">Wave Insurance</b><span class="wa-nr">Vers.-Nr. ' + WA_POLICY + '</span><em>17:43 ✓✓</em></div>' }
+  ];
+  var n = { m1: 1, m2: 2, photos: 3, m3: 4, reply: 5 }[state] || 1;
+  var items = ITEMS.slice(0, n).map(function (it, i) {
+    return i === n - 1 ? it.html.replace('class="wa-b ', 'class="wa-b pop ') : it.html;
+  });
   document.getElementById('overlayLayer').innerHTML =
     '<div class="carousel-overlay"><div class="carousel-box wa-box">' +
-    '<div class="wa-head"><span class="wa-av">K</span><div><b>Kristin</b><small>online</small></div><img src="wa-whatsapp-icon.webp" alt=""></div>' +
+    '<div class="wa-head"><i class="ti ti-chevron-left wa-back"></i><span class="wa-av">K</span><div><b>Kristin</b><small>online</small></div>' +
+    '<span class="wa-acts"><i class="ti ti-video"></i><i class="ti ti-phone"></i></span></div>' +
     '<div class="wa-chat">' + items.join('') + '</div></div></div>';
 }
 
@@ -2732,12 +2833,112 @@ function showDone() {
   sphereColorMode = 'success';
 }
 
-/* the local advisor */
+/* the local advisor (mock 16) */
 function showAdvisor() {
+  sphereColorMode = 'default';
+  function act(icon, label) { return '<div class="adv-act"><i class="ti ' + icon + '"></i><span>' + label + '</span></div>'; }
   document.getElementById('overlayLayer').innerHTML = '<div class="carousel-overlay"><div class="carousel-box adv-box">' +
-    '<div class="adv-head"><img src="img/witzorek.jpg" alt=""><div><b>Herr Witzorek</b><small>Dein Berater vor Ort</small></div>' +
-      '<span class="v-tag g">weiß Bescheid</span></div>' +
-    '<div class="adv-note"><i class="ti ti-folder-check"></i><span>Die Akte zum Parkrempler liegt ihm vor. Wenn es doch Probleme gibt, übernimmt er persönlich.</span></div>' +
+    '<div class="adv-head"><img src="img/witzorek.jpg" alt=""><div><b>Herr Witzorek</b>' +
+      '<small>Dein Berater vor Ort · Wave Insurance</small>' +
+      '<span class="adv-chip"><i class="ti ti-circle-check"></i>kennt deinen Vorgang</span></div></div>' +
+    '<div class="adv-acts">' + act('ti-phone', 'Anrufen') + act('ti-calendar-event', 'Termin') + act('ti-message', 'Nachricht') + '</div>' +
+    '</div></div>';
+}
+
+/* ═══ Parkrempler: one card, eight steps, AVA talks to the Wave Insurance agent (mocks 04–14) ═══ */
+var CLAIM_STEPS = ['Meldung', 'Deckung', 'Haftung', 'Fotos', 'Prüfung', 'Kalkulation', 'Zustimmung', 'Freigabe'];
+var CLAIM_AGENTS = {
+  wave:  { label: 'Wave Insurance', html: '<span class="cl-logo wave">W</span>' },
+  check: { label: 'Kontroll-Agent', html: '<span class="cl-logo check"><i class="ti ti-user-shield"></i></span>' }
+};
+var CLAIM = {
+  meldung:    { n: 1, icon: 'ti-send', title: 'Schaden gemeldet', sub: 'im Auftrag von Eugen' },
+  deckung:    { n: 2, icon: 'ti-shield-check', title: 'Vollkasko und Haftpflicht', sub: 'Deckung bestätigt' },
+  haftung:    { n: 3, icon: 'ti-scale', title: 'Haftung', big: '100 %', sub: 'das andere Auto stand' },
+  fotos:      { n: 4, photos: 'up', title: '2 Fotos von Kristin übertragen' },
+  pruefung:   { n: 5, photos: 'scan', title: 'Betrugsprüfung', sub: 'unauffällig' },
+  kalk:       { n: 6, icon: 'ti-calculator', title: 'Kalkulation', big: '650 €', sub: 'vorläufig, aus den Fotos' },
+  kontroll:   { n: 6, agent: 'check', icon: 'ti-user-shield', title: 'Kontroll-Agent', sub: 'unter Bagatellgrenze, kein Gutachter' },
+  zustimmung: { n: 7, icon: 'ti-microphone', tile: 'warn', title: 'Deine Zustimmung', big: '650 €', sub: 'Antwort per Sprache', subCls: 'warn', orb: 'warning' },
+  zugestimmt: { n: 7, icon: 'ti-check', tile: 'ok', title: 'Zugestimmt', sub: 'von Eugen' },
+  freigabe:   { n: 8, icon: 'ti-circle-check', tile: 'ok', title: 'Freigegeben', big: '650 €', limit: [650, 2000], orb: 'success' },
+  link:       { n: 8, icon: 'ti-link', title: 'Link an Geschädigten', sub: 'Werkstatt oder Auszahlung' }
+};
+function showClaim(state) {
+  var c = CLAIM[state]; if (!c) return;
+  var agent = CLAIM_AGENTS[c.agent || 'wave'];
+  sphereColorMode = c.orb || 'default';
+  if (c.orb === 'success') setOrb('success', 2400); else if (c.orb) setOrb('idle'); else setOrb('work');   /* idle lets the warning colour show */
+
+  var bars = CLAIM_STEPS.map(function (s, i) {
+    return '<i class="' + (i < c.n - 1 ? 'done' : (i === c.n - 1 ? 'cur' : '')) + '"></i>';
+  }).join('');
+  var body;
+  if (c.photos) {
+    var ph = function (src) {
+      return '<div class="cl-ph"><img src="' + src + '" alt="">' +
+        (c.photos === 'up' ? '<span class="cl-up"><i></i></span>' : '<span class="cl-beam"></span><span class="cl-ok"><i class="ti ti-check"></i></span>') + '</div>';
+    };
+    body = '<div class="cl-phs' + (c.photos === 'scan' ? ' scan' : '') + '">' + ph('img/parkplatz.jpg') + ph('img/delle.jpg') + '</div>';
+  } else {
+    body = '<span class="cl-tile ' + (c.tile || '') + '"><i class="ti ' + c.icon + '"></i></span>';
+  }
+  body += '<b class="cl-title">' + c.title + '</b>';
+  if (c.big) body += '<span class="cl-big">' + c.big + '</span>';
+  if (c.sub) body += '<span class="cl-sub ' + (c.subCls || '') + '">' + c.sub + '</span>';
+  if (c.limit) {
+    body += '<span class="cl-limit"><i style="width:' + Math.round(c.limit[0] / c.limit[1] * 100) + '%"></i></span>' +
+      '<span class="cl-limit-l">autonomes Limit ' + c.limit[1].toLocaleString('de-DE') + ' €</span>';
+  }
+  var inner =
+    '<div class="cl-head"><span class="cl-case"><i class="ti ti-car-crash"></i>Parkrempler</span>' +
+      '<span class="cl-count">' + c.n + ' / ' + CLAIM_STEPS.length + ' · ' + CLAIM_STEPS[c.n - 1] + '</span></div>' +
+    '<div class="cl-bars">' + bars + '</div>' +
+    '<div class="cl-a2a"><div class="cl-side"><span class="cl-ava"></span><small>AVA</small></div>' +
+      '<div class="cl-wire"><i></i></div>' +
+      '<div class="cl-side r">' + agent.html + '<small>' + agent.label + '</small></div></div>' +
+    '<div class="cl-panel" data-k="' + state + '">' + body + '</div>';
+  var box = document.querySelector('#overlayLayer .claim-box');
+  if (box) box.innerHTML = inner;
+  else document.getElementById('overlayLayer').innerHTML = '<div class="carousel-overlay"><div class="carousel-box claim-box">' + inner + '</div></div>';
+}
+
+/* customer portal of Wave Insurance (mock 15) */
+function showKPortal() {
+  sphereColorMode = 'success';
+  setOrb('idle');
+  function row(icon, title, sub, tag) {
+    return '<div class="kp-row"><i class="ti ' + icon + '"></i><div><b>' + title + '</b><small>' + sub + '</small></div>' +
+      (tag ? '<span class="kp-tag">' + tag + '</span>' : '') + '</div>';
+  }
+  document.getElementById('overlayLayer').innerHTML = '<div class="carousel-overlay"><div class="carousel-box kp-box">' +
+    '<div class="kp-url"><i class="ti ti-lock"></i>kundenportal.wave-insurance.example</div>' +
+    '<div class="kp-head"><span class="cl-logo wave sq">W</span><div><b>Wave Insurance</b><small>Kundenportal · Eugen Ensinger</small></div></div>' +
+    row('ti-folder', 'Schadenakte Parkrempler', 'Kfz-Haftpflicht · heute, 17:44', 'Freigegeben') +
+    row('ti-receipt-euro', '650 € an den Geschädigten', 'Werkstatt oder Auszahlung') +
+    row('ti-photo', 'Fotos und Meldung', 'von AVA übermittelt') +
+    '</div></div>';
+}
+
+/* family calendar: workshop appointment proposed (mock 17) and entered (mock 18) */
+function calDate() {
+  var d = new Date(); d.setDate(d.getDate() + 6);           // about a week out, on a weekday
+  if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  return { wd: ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'][d.getDay()], day: d.getDate(),
+           mon: ['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'][d.getMonth()] };
+}
+function showCal(state) {
+  var ok = state === 'ok', d = calDate();
+  sphereColorMode = ok ? 'success' : 'warning';
+  if (ok) setOrb('success', 2400);
+  document.getElementById('overlayLayer').innerHTML = '<div class="carousel-overlay"><div class="carousel-box cal-box">' +
+    '<div class="cal-head"><i class="ti ti-calendar-event"></i><div><b>Familienkalender</b><small>Eugen &amp; Kristin</small></div></div>' +
+    '<div class="cal-ev"><div class="cal-date"><small>' + d.wd + '</small><b>' + d.day + '</b><small>' + d.mon + '</small></div>' +
+      '<div><b>Delle ausbessern</b><small>Karosserie Lindner · Partnerwerkstatt</small>' +
+      '<small class="cal-time"><i class="ti ti-clock"></i>08:30 Uhr · ca. 1 Tag</small></div></div>' +
+    (ok ? '<div class="cal-note ok"><i class="ti ti-circle-check"></i>Im Familienkalender eingetragen</div>'
+        : '<div class="cal-note"><i class="ti ti-microphone"></i>Vorschlag von AVA · wartet auf dein OK</div>') +
     '</div></div>';
 }
 

@@ -60,75 +60,60 @@ var scenes = [
     animatedSequence: buildSeq([
       { text: 'Gebäudeversicherung Sterling: beauftragt', src: 'Agent-to-Agent · Sterling', work: 700, hold: 500 },
       { text: 'Neue Nachricht von Kristin', src: 'WhatsApp', workOverlay: 'wa:banner', work: 2600, overlay: 'wa:m1', hold: 2000 },
-      { text: 'Kristin: Parkrempler beim Ausparken', src: 'WhatsApp', workOverlay: 'wa:m2', work: 2200, overlay: 'wa:m3', hold: 1800 },
-      { text: '2 Fotos: Parkplatz und Delle', src: 'WhatsApp', work: 600, overlay: 'wa:photos', hold: TIMING.stay }
+      { text: 'Kristin: Parkrempler beim Ausparken', src: 'WhatsApp', workOverlay: 'wa:m2', work: 2200, overlay: 'wa:photos', hold: 1800 },
+      { text: 'Kristin fragt nach Versicherung und Nummer', src: 'WhatsApp', work: 600, overlay: 'wa:m3', hold: TIMING.stay }
     ])
   },
   {
     id: 7, label: "Szene 3b · Kfz-Daten an Kristin", action: 'kfzdaten', context: 'claim',
     noPartnerAtAll: true,
     animatedSequence: buildSeq([
-      { text: 'Kfz-Versicherung: Wave Insurance, Vers.-Nr. WI 4471 2190', src: 'Vertragsordner' },
-      { text: 'Daten an Kristin gesendet', src: 'WhatsApp · über AVA', work: 900, overlay: 'wa:reply', hold: TIMING.stay }
+      { text: 'Kfz-Versicherung: Wave Insurance, Vers.-Nr. KH-2207-4471', src: 'Vertragsordner' },
+      { text: 'Daten an Kristin gesendet', src: 'WhatsApp · gesendet von AVA', work: 900, overlay: 'wa:reply', hold: TIMING.stay }
     ], { pre: [
       { text: 'Neue Nachricht von Kristin', src: 'WhatsApp' },
       { text: 'Kristin: Parkrempler beim Ausparken', src: 'WhatsApp' },
-      { text: '2 Fotos: Parkplatz und Delle', src: 'WhatsApp' }
+      { text: 'Kristin fragt nach Versicherung und Nummer', src: 'WhatsApp' }
     ] })
   },
+
+  /* ab hier Agent to Agent: eine Karte „Parkrempler“ mit acht Schritten */
   {
-    id: 8, label: "Szene 3c · Schadenmeldung", action: 'schadenmeldung', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Schadenmeldung an Wave Insurance: Parkrempler, Fremdschaden', a2a: true, p: 'wave', src: 'Agent-to-Agent' },
-      { text: 'Deckung geprüft: Kfz-Haftpflicht übernimmt den Fremdschaden', a2a: true, p: 'wave', src: 'Agent-to-Agent', hold: TIMING.stay }
-    ], { pre: [
-      { text: 'Daten an Kristin gesendet', src: 'WhatsApp · über AVA' }
-    ] })
+    id: 8, label: "Szene 3c · Meldung, Deckung, Haftung", action: 'schadenmeldung', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:meldung'], ['claim:deckung'], ['claim:haftung']])
   },
   {
-    id: 9, label: "Szene 3d · Fotos", action: 'fotos', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Fotos übermittelt: Parkplatz und Delle', a2a: true, p: 'wave', src: 'Agent-to-Agent', overlay: 'check:send', hold: 1200 },
-      { text: 'Plausibilitätsprüfung: Ort, Zeit, Bildmerkmale', a2a: true, p: 'wave', src: 'Wave Insurance · Betrugserkennung', overlay: 'check:scan', hold: 1600 },
-      { text: 'Keine Hinweise auf Manipulation', a2a: true, p: 'wave', src: 'Wave Insurance', overlay: 'check:ok', hold: TIMING.stay }
-    ], { window: 2, pre: [
-      { text: 'Schadenmeldung an Wave Insurance: Parkrempler, Fremdschaden', src: 'Agent-to-Agent', a2a: true },
-      { text: 'Deckung geprüft: Kfz-Haftpflicht übernimmt den Fremdschaden', src: 'Agent-to-Agent', a2a: true }
-    ] })
+    id: 9, label: "Szene 3d · Fotos und Betrugsprüfung", action: 'fotos', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:fotos', 3000], ['claim:pruefung']])
   },
   {
-    id: 10, label: "Szene 3e · Kalkulation", action: 'kalkulation', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Kalkulation: rund 650 €, unter der Bagatellgrenze', a2a: true, p: 'wave', src: 'Wave Insurance · kein Gutachter nötig', overlay: 'calc:estimate', hold: 1400 },
-      { text: 'Zweitprüfung durch zweiten Agenten: bestätigt', a2a: true, p: 'check', src: 'Agent-to-Agent', overlay: 'calc:second', hold: 1400 },
-      { text: 'Zustimmung zur Schadenmeldung', src: 'Eugen', wait: true, status: 'wartet auf dich', overlay: 'calc:approve', hold: TIMING.stay }
-    ], { window: 2, pre: [
-      { text: 'Fotos übermittelt: Parkplatz und Delle', src: 'Agent-to-Agent', a2a: true },
-      { text: 'Keine Hinweise auf Manipulation', src: 'Wave Insurance', a2a: true }
-    ] })
+    id: 10, label: "Szene 3e · Kalkulation und Zustimmung", action: 'kalkulation', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:kalk', 4200], ['claim:kontroll', 5200], ['claim:zustimmung']])
   },
   {
-    id: 11, label: "Szene 3f · Freigabe", action: 'freigabe', context: 'claim',
-    animatedSequence: buildSeq([
-      { text: 'Zustimmung erteilt', src: 'Eugen', work: 500, hold: 400 },
-      { text: 'Wave Insurance: Schaden freigegeben', a2a: true, p: 'wave', src: 'Agent-to-Agent', overlay: 'done:case', hold: 1200 },
-      { text: 'Link an den Halter: Werkstatt oder Auszahlung', src: 'Wave Insurance', hold: 900 },
-      { text: 'Akte zum Vorfall im Kundenportal', src: 'Kundenportal', hold: TIMING.stay }
-    ], { pre: [
-      { text: 'Kalkulation: rund 650 €, unter der Bagatellgrenze', src: 'Wave Insurance', a2a: true },
-      { text: 'Zweitprüfung durch zweiten Agenten: bestätigt', src: 'Agent-to-Agent', a2a: true }
-    ] })
+    id: 11, label: "Szene 3f · Freigabe und Kundenportal", action: 'freigabe', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['claim:zugestimmt', 1800], ['claim:freigabe', 3600], ['claim:link', 3600], ['kp:portal']])
+  },
+  {
+    id: 13, label: "Szene 3g · Werkstatttermin (Vorschlag)", action: 'termin', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['cal:proposal']])
+  },
+  {
+    id: 14, label: "Szene 3h · Werkstatttermin (eingetragen)", action: 'termin confirmed', context: 'claim',
+    noPartnerAtAll: true,
+    animatedSequence: cardSeq([['cal:ok']])
   },
 
   /* ── Szene 4 · Schluss ──────────────────── */
   {
     id: 12, label: "Szene 4 · Berater", action: 'berater', context: 'advisor',
     noPartnerAtAll: true, isLast: true,
-    animatedSequence: buildSeq([
-      { text: 'Berater vor Ort informiert: Herr Witzorek', src: 'Wave Insurance', overlay: 'advisor:card', hold: 800 }
-    ], { pre: [
-      { text: 'Wave Insurance: Schaden freigegeben', src: 'Agent-to-Agent', a2a: true },
-      { text: 'Akte zum Vorfall im Kundenportal', src: 'Kundenportal' }
-    ] })
+    /* short frame: the card stays, and the call ends TIMING.afterSummary later if no hang-up comes */
+    animatedSequence: [{ steps: [], noPartner: true, overlay: 'advisor:card', duration: 800 }]
   }
 ];

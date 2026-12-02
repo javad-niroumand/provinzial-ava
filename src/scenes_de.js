@@ -12,8 +12,17 @@ var TIMING = {
   failHold: 1600,
   stay: 600000,       // last frame of a scene stays until the next signal
   summaryHold: 9000,
-  afterSummary: 60000    // safety: back to the home screen if the call end is never signalled
+  afterSummary: 60000,   // safety: back to the home screen if the call end is never signalled
+  claim: 2700            // one screen of the Parkrempler card, while AVA speaks
 };
+
+/* frames for the one-card scenes (Parkrempler, portal, calendar):
+   [[overlay, ms], …]; the last screen stays until the next signal */
+function cardSeq(list) {
+  return list.map(function (f, i) {
+    return { steps: [], noPartner: true, overlay: f[0], duration: i === list.length - 1 ? TIMING.stay : (f[1] || TIMING.claim) };
+  });
+}
 var STEP_WINDOW = 9;   // how many rows stay visible in the data room
 
 var PARTNERS = {
